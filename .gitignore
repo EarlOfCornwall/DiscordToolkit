@@ -1,0 +1,45 @@
+state.json
+import_state.json
+ServerCloner/bundles/
+MassChannelCreater/server.yaml
+# --- Файлы переменных окружения (на любом уровне вложенности) ---
+.env
+.env.*
+*.env
+!.env.example
+!.env.template
+
+# --- Виртуальные окружения (даже внутри подпапок) ---
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# --- Кэш и скомпилированные файлы Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# --- Jupyter Notebook (если используете для анализа) ---
+.ipynb_checkpoints/
+
+# --- Тесты, линтеры и кэш инструментов ---
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# --- Сборка и дистрибутивы ---
+build/
+dist/
+*.egg-info/
+
+# --- Настройки IDE и ОС ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
