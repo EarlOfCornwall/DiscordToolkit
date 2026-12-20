@@ -1,0 +1,87 @@
+# Универсальный шаблон обычного Discord-сервера.
+# Скопируй в server.yaml (он в .gitignore) и меняй под себя:
+#   cp server.example.yaml server.yaml
+#
+# ID сервера здесь не хранится — задавай его через DISCORD_GUILD_ID в .env
+# или флагом --guild. Community по умолчанию выключен.
+
+community: false
+system_channel_key: ch_log_system
+
+perm_sets:
+  read: [view_channel, read_message_history, add_reactions, use_external_emojis,
+         use_application_commands, connect, speak, change_nickname]
+  write: [send_messages, embed_links, attach_files, create_public_threads,
+          send_messages_in_threads]
+  mod: [manage_messages, manage_threads, kick_members, moderate_members,
+        mute_members, deafen_members, move_members]
+
+everyone:
+  permissions: [read]
+
+role_order: [admin, mod, bots, member]
+
+roles:
+  - {key: admin, name: "Админ", color: "#A63D40", hoist: true, mentionable: false,
+     permissions: [administrator]}
+  - {key: mod, name: "Модератор", color: "#4E8C7D", hoist: true, mentionable: true,
+     permissions: [read, write, mod, manage_nicknames]}
+  - {key: bots, name: "Боты", color: "#5865F2", hoist: true, mentionable: false,
+     permissions: [read, write, manage_webhooks]}
+  - {key: member, name: "Участник", color: "#8FA3B8", hoist: false, mentionable: false,
+     permissions: [read]}
+
+presets:
+  # Читают все, пишут только стафф и боты
+  read_only: {}
+  # Писать могут все
+  talk:
+    "@everyone": {allow: [write]}
+  # Виден только стаффу и ботам
+  staff:
+    "@everyone": {deny: [view_channel]}
+    admin: {allow: [view_channel]}
+    mod:   {allow: [view_channel]}
+    bots:  {allow: [view_channel]}
+  # Видят стафф и боты; стафф не пишет, боты пишут
+  logs:
+    "@everyone": {deny: [view_channel]}
+    admin: {allow: [view_channel], deny: [send_messages]}
+    mod:   {allow: [view_channel], deny: [send_messages]}
+    bots:  {allow: [view_channel]}
+
+categories:
+  - key: cat_info
+    name: "ИНФОРМАЦИЯ"
+    preset: read_only
+    channels:
+      - {key: ch_rules, name: "правила", topic: "правила сервера"}
+      - {key: ch_announcements, name: "объявления", topic: "новости и анонсы"}
+
+  - key: cat_community
+    name: "ОБЩЕНИЕ"
+    preset: talk
+    channels:
+      - {key: ch_chat, name: "чат", topic: "общее общение"}
+      - {key: ch_media, name: "медиа", slowmode: 5, topic: "скриншоты, видео, музыка"}
+      - {key: ch_bots, name: "команды", slowmode: 3, topic: "команды ботов"}
+
+  - key: cat_voice
+    name: "ГОЛОС"
+    channels:
+      - {key: vc_lobby, name: "Лобби", type: voice}
+      - {key: vc_general, name: "Общий", type: voice}
+
+  - key: cat_staff
+    name: "СТАФФ"
+    preset: staff
+    channels:
+      - {key: ch_staff, name: "стафф-чат", topic: "рабочее общение стаффа"}
+      - {key: ch_reports, name: "жалобы", topic: "жалобы и обращения"}
+
+  - key: cat_logs
+    name: "ЛОГИ"
+    preset: logs
+    channels:
+      - {key: ch_log_mod, name: "модерация", topic: "баны, кики, таймауты"}
+      - {key: ch_log_system, name: "система", topic: "служебные уведомления Discord"}
